@@ -145,10 +145,12 @@ function impostazioni(){
     fila('Animazioni', 'vel', [[1.5,'Calme'],[1,'Normali'],[0.55,'Veloci']]) +
     fila('Testo', 'testo', [[0,'Normale'],[1,'Grande']]) +
     '<p class="fx-nota">Valgono per tutti i giochi.</p>' +
+    (PAGINA==='index' ? '<div class="fx-et">Partite e storico</div><div class="fx-fila"><button type="button" class="fx-b" data-a="esp">Esporta dati</button><button type="button" class="fx-b" data-a="imp">Importa dati</button></div>' : '') +
     '<button type="button" class="btn btn-big fx-b fx-ok">Chiudi</button>');
   const box = document.querySelector('#fxCassa, #modalBody, #modalBox');
   (PAGINA==='index'||PAGINA==='segnapunti' ? el('fxCassa') : box).querySelectorAll('button').forEach(b => b.onclick = e => {
     e.stopPropagation();
+    if(b.dataset.a) return (b.dataset.a==='esp' ? esporta : importa)();
     if(!b.dataset.k) return chiudiFinestra();
     const v = b.dataset.v;
     IMP[b.dataset.k] = v==='true' ? true : v==='false' ? false : Number(v);
@@ -492,19 +494,16 @@ function partiteAperte(){
   return l.sort((a,b)=>(b.quando||0)-(a.quando||0));
 }
 function iniziale(){
-  const griglia = document.querySelector('.gioco').parentElement;
+  const barra = el('comandi');
+  if(!barra) return;
   const aperte = partiteAperte();
-  if(aperte.length){
-    const s = document.createElement('section'); s.className = 'fx-riprendi';
+  const bottone = (t, fn, cls) => { const b = document.createElement('button'); b.type='button'; b.textContent=t; if(cls) b.className=cls; b.onclick=fn; barra.appendChild(b); };
+  if(aperte.length) bottone(`▶︎ Riprendi (${aperte.length})`, ()=>{
     const riga = p => `<a href="${testo(p.url)}"><span class="i">${ICONE[p.g]}</span><span><b>${NOMI[p.g]}</b> · ${testo(p.t)}<small>${testo(p.sotto)}</small></span></a>`;
-    s.innerHTML = '<h3>Riprendi</h3>' + aperte.slice(0,3).map(riga).join('') +
-      (aperte.length>3 ? `<details><summary>Altre ${aperte.length-3}</summary>${aperte.slice(3).map(riga).join('')}</details>` : '');
-    griglia.before(s);
-  }
-  const barra = document.createElement('div'); barra.className = 'fx-barra';
-  barra.innerHTML = '<button type="button" data-a="imp">⚙️ Impostazioni</button><button type="button" data-a="esp">Esporta dati</button><button type="button" data-a="imp2">Importa dati</button>';
-  griglia.after(barra);
-  barra.querySelectorAll('button').forEach(b => b.onclick = ()=>({imp:impostazioni, esp:esporta, imp2:importa})[b.dataset.a]());
+    finestra('<h2>Riprendi</h2><div class="fx-riprendi">' + aperte.map(riga).join('') + '</div><button type="button" class="btn btn-big fx-b fx-ok">Chiudi</button>');
+    el('fxCassa').querySelector('.fx-ok').onclick = chiudiFinestra;
+  }, 'riprendi');
+  bottone('⚙️ Impostazioni', impostazioni);
 }
 
 if(PAGINA==='index') iniziale();

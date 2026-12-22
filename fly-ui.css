@@ -139,14 +139,6 @@ html.fu .card-modal.fm-colonne .fm-corpo:has(.regole){columns:auto}
 html.fu .bussata{max-width:min(80vw,440px)}
 
 /* ---------- menu dei giochi ---------- */
-html.fu.fu-home body{min-height:var(--app-h)}
-html.fu.fu-home.fu-grande .logo{font-size:44px}
-html.fu.fu-home.fu-grande .giochi{grid-template-columns:repeat(3,minmax(0,1fr));max-width:860px;gap:16px}
-html.fu.fu-home.fu-grande .gioco{padding:18px;gap:8px}
-html.fu.fu-home.fu-grande .gioco .icona{font-size:38px}
-html.fu.fu-home.fu-grande .gioco .nome{font-size:19px}
-html.fu.fu-home.fu-grande .gioco .desc{font-size:13px}
-html.fu.fu-home.fu-cover-p body{padding-left:8px;padding-right:8px}
 
 /* ---------- Burraco ---------- */
 html.fu-cover-p.fu-burraco header{padding:10px var(--isl) 8px 8px}
@@ -209,7 +201,6 @@ html.fu.fu-carte .mano{margin-left:auto;margin-right:auto}
 .fx-riprendi summary{font-size:13px;color:#9fd3b5;cursor:pointer;margin-bottom:6px}
 .fx-barra{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto 0}
 .fx-barra button{font:500 12.5px inherit;font-family:inherit;color:#9fd3b5;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:8px 12px;cursor:pointer}
-html.fu.fu-home body{height:auto;min-height:var(--app-h);overflow-y:auto;justify-content:safe center}
 html.fx-testo-g .msg{font-size:15.5px!important}
 html.fx-testo-g #modalBody,html.fx-testo-g #modalBox{font-size:1.1em}
 html.fx-testo-g.fu #modalBody li,html.fx-testo-g.fu #modalBody p,html.fx-testo-g.fu #modalBody td{font-size:1.08em}
@@ -220,4 +211,3 @@ html.fu.fu-yacht.fu-grande body>.msg{font-size:14px}
 #modalBody div>.btn.btn-big+.btn.ghost.btn-big[onclick*="storico"]{flex:0 0 auto;width:auto;min-width:0}
 #modalBody div:has(>.btn[onclick*="storico"])>.btn:first-child{flex:1;min-width:0}
 .fx-altre{width:100%;margin-top:6px;font-size:12px;padding:5px}
-@media (orientation:landscape){html.fu.fu-home.fu-grande .giochi{grid-template-columns:repeat(4,minmax(0,1fr));max-width:980px;gap:12px}html.fu.fu-home.fu-grande .gioco{padding:14px}}

@@ -15,56 +15,53 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>FlyGames · Giochi di carte</title>
 <style>
-:root{ --oro:#e8c266; --ombra:0 4px 10px rgba(0,0,0,.35); }
+:root{ --oro:#e8c266; --ombra:0 4px 10px rgba(0,0,0,.35); --isl:0px; }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:#06301b;color-scheme:dark}
-html,body{margin:0;padding:0;height:100%;overscroll-behavior:none}
+html,body{margin:0;padding:0;overscroll-behavior:none}
 body{
-  background:#06301b;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  color:#fff;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:max(env(safe-area-inset-top), 14px) 12px max(env(safe-area-inset-bottom), 14px);
-  min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#fff;
+  display:flex;flex-direction:column;gap:8px;overflow:hidden;
+  height:100vh;height:var(--app-h,100dvh);
+  padding:max(env(safe-area-inset-top),8px) max(env(safe-area-inset-right),8px) max(env(safe-area-inset-bottom),8px) max(env(safe-area-inset-left),8px);
 }
-body::before{
-  content:'';
-  position:fixed;
-  top:-90px; left:-40px; right:-40px; bottom:-90px;
-  background:#06301b url('cards/tavolo.jpg') center/cover no-repeat;
-  z-index:-1;
-}
-.logo{
-  font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:bold;
-  font-size:30px;color:#fff;margin:0 0 0;text-shadow:0 2px 12px rgba(0,0,0,.5);
-}
+body::before{content:'';position:fixed;top:-90px;left:-40px;right:-40px;bottom:-90px;background:#06301b url('cards/tavolo.jpg') center/cover no-repeat;z-index:-1}
+/* testata: titolo e comandi */
+.testa{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.logo{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:bold;font-size:clamp(28px,5vh,46px);line-height:1;margin:0;text-shadow:0 2px 12px rgba(0,0,0,.5)}
 .logo .g{color:var(--oro)}
-.sotto{font-size:10px;letter-spacing:3px;color:#9fd3b5;text-transform:uppercase;margin-bottom:14px}
-/* griglia 2 colonne compatta: i 6 giochi entrano senza scroll anche sui telefoni piccoli */
-.giochi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:460px}
-.gioco{
-  display:flex;flex-direction:column;align-items:flex-start;gap:4px;
-  background:rgba(0,0,0,.32);border:1px solid rgba(232,194,102,.35);
-  border-radius:14px;padding:10px 12px;text-decoration:none;color:#fff;
-  box-shadow:var(--ombra);transition:transform .12s, box-shadow .12s;
-  position:relative;
-}
+.sotto{font-size:10px;letter-spacing:3px;color:#9fd3b5;text-transform:uppercase;margin-top:4px;text-align:center}
+.comandi{display:flex;gap:8px;justify-content:center;width:100%;max-width:460px}
+.comandi button{flex:1 1 0;min-width:0;height:40px;font:600 14px/1 inherit;font-family:inherit;white-space:nowrap;color:#cfe8d8;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:11px;cursor:pointer}
+.comandi button.riprendi{color:#2b2110;background:var(--oro);border-color:var(--oro);font-weight:800}
+.comandi:empty{display:none}
+/* griglia: riempie tutto lo spazio rimasto, senza scorrere */
+.giochi{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:760px;max-height:980px;margin:auto}
+.gioco{container-type:size;position:relative;min-width:0;min-height:0;overflow:hidden;background:rgba(0,0,0,.32);border:1px solid rgba(232,194,102,.35);border-radius:14px;text-decoration:none;color:#fff;box-shadow:var(--ombra);transition:transform .12s}
 .gioco:active{transform:scale(.97)}
-.gioco .icona{font-size:26px;line-height:1}
-.gioco .nome{font-size:15px;font-weight:800;color:var(--oro);letter-spacing:1px}
-.gioco .desc{
-  font-size:10.5px;color:#cfe8d8;margin-top:2px;line-height:1.35;
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+.gioco:last-child{grid-column:span 2}
+.dentro{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqh;text-align:center;padding:6px 10px}
+.gioco .icona{font-size:clamp(22px,30cqh,64px);line-height:1.1}
+.gioco .nome{font-size:clamp(13px,min(14cqh,9cqw),24px);font-weight:800;color:var(--oro);letter-spacing:1px;line-height:1.1}
+.gioco .desc{font-size:clamp(11px,4.2cqw,14px);color:#cfe8d8;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:34em}
+@container (max-height:125px){ .gioco .desc{display:none} }
+@container (max-height:78px){ .dentro{flex-direction:row;gap:8px} }
+.badge{position:absolute;top:6px;left:6px;background:var(--oro);color:#2b2110;font-size:11px;font-weight:800;border-radius:7px;padding:2px 6px}
+/* Duo chiuso: in alto a destra ci sono fotocamera, ora e segnale: la griglia parte sotto */
+html.fu-cover-p .testa{min-height:148px;padding-right:76px;gap:12px}
+html.fu-cover-p .sotto{letter-spacing:2px}
+/* orizzontale: quattro colonne */
+@media (orientation:landscape){
+  .giochi{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));max-width:1100px;max-height:640px}
 }
-.badge{
-  position:absolute;top:-8px;right:8px;
-  background:var(--oro);color:#2b2110;font-size:10px;font-weight:800;
-  border-radius:8px;padding:3px 8px;box-shadow:var(--ombra);
+@media (orientation:landscape) and (max-height:520px){
+  .testa{flex-direction:row;justify-content:space-between;gap:16px}
+  .sotto{display:none}
+  .comandi{width:auto;flex:0 1 340px}
 }
-.footer{margin-top:16px;font-size:9px;letter-spacing:2px;color:#7fb99a;text-transform:uppercase}
 </style>
-<link rel="stylesheet" href="fly-ui.css?v=5">
-<script src="fly-ui.js?v=5"></script>
+<link rel="stylesheet" href="fly-ui.css?v=6">
+<script src="fly-ui.js?v=6"></script>
 </head>
 <body>
 <script>
@@ -85,62 +82,37 @@ body::before{
 </script>
 
 
-<h1 class="logo">Fly<span class="g">Games</span></h1>
-<div class="sotto">Giochi di carte</div>
+<div class="testa">
+  <div>
+    <h1 class="logo">Fly<span class="g">Games</span></h1>
+    <div class="sotto">Giochi di carte</div>
+  </div>
+  <div class="comandi" id="comandi"></div>
+</div>
 
 <div class="giochi">
   <a class="gioco" href="cirulla.html" id="gCirulla">
-    <div class="icona">🎴</div>
-    <div>
-      <div class="nome">CIRULLA</div>
-      <div class="desc">La scopa ligure: prese a 15, bussate, Piccola e Grande. Si gioca a 51.</div>
-    </div>
+    <div class="dentro"><div class="icona">🎴</div><div class="nome">CIRULLA</div><div class="desc">La scopa ligure: prese a 15, bussate, Piccola e Grande. Si gioca a 51.</div></div>
   </a>
   <a class="gioco" href="scopa.html" id="gScopa">
-    <div class="icona">🧹</div>
-    <div>
-      <div class="nome">SCOPA</div>
-      <div class="desc">La classica: carta uguale o somma, scope e primiera. Si gioca a 11.</div>
-    </div>
+    <div class="dentro"><div class="icona">🧹</div><div class="nome">SCOPA</div><div class="desc">La classica: carta uguale o somma, scope e primiera. Si gioca a 11.</div></div>
   </a>
   <a class="gioco" href="briscola.html" id="gBriscola">
-    <div class="icona">🎺</div>
-    <div>
-      <div class="nome">BRISCOLA</div>
-      <div class="desc">La regina dei giochi: briscola scoperta, carichi e segni. Si gioca a 3 segni.</div>
-    </div>
+    <div class="dentro"><div class="icona">🎺</div><div class="nome">BRISCOLA</div><div class="desc">La regina dei giochi: briscola scoperta, carichi e segni. Si gioca a 3 segni.</div></div>
   </a>
   <a class="gioco" href="yacht.html" id="gYacht">
-    <div class="icona">🎲</div>
-    <div>
-      <div class="nome">YACHT</div>
-      <div class="desc">5 dadi, 3 lanci, 13 caselle: scale, poker, full e il colpo grosso da 50.</div>
-    </div>
+    <div class="dentro"><div class="icona">🎲</div><div class="nome">YACHT</div><div class="desc">5 dadi, 3 lanci, 13 caselle: scale, poker, full e il colpo grosso da 50.</div></div>
   </a>
   <a class="gioco" href="tressette.html" id="gTressette">
-    <div class="icona">🃏</div>
-    <div>
-      <div class="nome">TRESSETTE</div>
-      <div class="desc">Spizzichino a due: pesca dal tallone, obbligo di seme, buongiochi. Si gioca a 31.</div>
-    </div>
+    <div class="dentro"><div class="icona">🃏</div><div class="nome">TRESSETTE</div><div class="desc">Spizzichino a due: pesca dal tallone, obbligo di seme, buongiochi. Si gioca a 31.</div></div>
   </a>
   <a class="gioco" href="burraco.html" id="gBurraco">
-    <div class="icona">♦️</div>
-    <div>
-      <div class="nome">BURRACO</div>
-      <div class="desc">Il burraco in due: contro il computer, sullo stesso schermo o online.</div>
-    </div>
+    <div class="dentro"><div class="icona">♦️</div><div class="nome">BURRACO</div><div class="desc">Il burraco in due: contro il computer, sullo stesso schermo o online.</div></div>
   </a>
   <a class="gioco" href="segnapunti.html" id="gSegnapunti">
-    <div class="icona">📋</div>
-    <div>
-      <div class="nome">SEGNAPUNTI</div>
-      <div class="desc">Il blocchetto del burraco al tavolo vero: somme automatiche, storico partite e statistiche dei giocatori.</div>
-    </div>
+    <div class="dentro"><div class="icona">📋</div><div class="nome">SEGNAPUNTI</div><div class="desc">Il blocchetto del burraco al tavolo vero: somme automatiche, storico partite e statistiche dei giocatori.</div></div>
   </a>
 </div>
-
-<div class="footer">FlyGames · carte piacentine</div>
 
 <script>
 'use strict';
@@ -153,7 +125,7 @@ function badge(saveKey, elId){
     if(!s || !s.tot || s.fine) return;
     const b = document.createElement('div');
     b.className = 'badge';
-    b.textContent = `▶︎ in corso ${s.tot.tu}–${s.tot.cpu}`;
+    b.textContent = `▶︎ ${s.tot.tu}–${s.tot.cpu}`;
     document.getElementById(elId).appendChild(b);
   }catch(e){}
 }
@@ -175,7 +147,7 @@ badge('yacht_save_v1', 'gYacht');
     ), 0));
     const b = document.createElement('div');
     b.className = 'badge';
-    b.textContent = '▶︎ in corso ' + tot.join('–');
+    b.textContent = '▶︎ ' + tot.join('–');
     document.getElementById('gSegnapunti').appendChild(b);
   }catch(e){}
 })();
@@ -185,6 +157,6 @@ if('serviceWorker' in navigator){
   window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
 }
 </script>
-<script src="fly-extra.js?v=2"></script>
+<script src="fly-extra.js?v=3"></script>
 </body>
 </html>
