@@ -82,7 +82,25 @@ html.fu.fu-carte .scope-badge-tu{bottom:auto;top:-8px;right:2px}
 
 /* ---------- Yacht: dadi e taccuino scalati per riempire lo schermo ---------- */
 html.fu.fu-yacht body>.zona-dadi{margin:0 auto}
-html.fu.fu-yacht body>.scorecard{margin:8px auto 4px;max-width:var(--w-tacc,720px);width:var(--w-tacc,100%);zoom:var(--z-tacc,1);flex:0 0 auto}
+html.fu.fu-yacht body>.scorecard{margin:10px auto 2px;max-width:var(--w-tacc,940px);width:100%;flex:0 0 auto;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;padding:8px 9px 8px 24px;transform:none}
+html.fu.fu-yacht .scorecard::before{left:13px;top:12px;bottom:12px}
+html.fu.fu-yacht .scorecard .tacc-cols{flex-direction:row;gap:10px;align-items:flex-start}
+html.fu.fu-yacht .scorecard .tacc-cols>table{flex:1;min-width:0}
+html.fu.fu-yacht .scorecard .tacc-cols>table+table{border-left:1.5px dashed rgba(120,105,70,.4);padding-left:9px}
+html.fu.fu-yacht .scorecard th:first-child,html.fu.fu-yacht .scorecard td:first-child{width:56%}
+html.fu.fu-yacht .scorecard th:not(:first-child),html.fu.fu-yacht .scorecard td:not(:first-child){width:22%}
+html.fu.fu-yacht .scorecard tr{height:calc(var(--r)*1px)}
+html.fu.fu-yacht .scorecard th,html.fu.fu-yacht .scorecard td{padding:0 3px;line-height:1;vertical-align:middle;box-sizing:border-box;height:calc(var(--r)*1px)}
+html.fu.fu-yacht .scorecard th{font-size:calc(var(--fn)*.62px);letter-spacing:.6px}
+html.fu.fu-yacht .scorecard td{font-size:calc(var(--fv)*1px);white-space:nowrap}
+html.fu.fu-yacht .scorecard td:first-child{font-size:calc(var(--fn)*1px);white-space:normal;line-height:1.05}
+html.fu.fu-yacht .scorecard tr.sezione td{font-size:calc(var(--fn)*.6px);letter-spacing:.8px;padding-top:0;vertical-align:bottom;padding-bottom:3px;white-space:nowrap}
+html.fu.fu-yacht .scorecard tr.bonus td{font-size:calc(var(--fn)*.78px);white-space:normal}
+html.fu.fu-yacht .scorecard #tabTot{margin-top:2px}
+html.fu.fu-yacht .scorecard #tabTot tr,html.fu.fu-yacht .scorecard #tabTot td{height:calc(var(--r)*1.5px)}
+html.fu.fu-yacht .scorecard tr.tot td{font-size:calc(var(--fv)*1.2px);padding:0 3px}
+html.fu.fu-yacht .scorecard .cella-vuota{font-size:calc(var(--fv)*.85px)!important}
+html.fu.fu-yacht .scorecard .cella-tap{font-size:calc(var(--fv)*.95px);line-height:1;padding:1px 8px;min-width:calc(var(--r)*.8px);text-align:center}
 html.fu.fu-yacht .zona-dadi{zoom:var(--z-dadi,1)}
 html.fu.fu-yacht body>.footer{margin-top:auto}
 html.fu.fu-yacht body>.msg{min-height:30px;margin:4px auto 0;max-width:720px}
@@ -145,3 +163,57 @@ html.fu-cover-p.fu-segna .top h1{font-size:19px}
 html.fu-cover-p.fu-segna .top .sub{font-size:9px;letter-spacing:1px}
 html.fu.fu-carte .mano{margin-left:auto;margin-right:auto}
 #modalBody input{min-width:0;max-width:100%}
+
+/* ---------- funzioni comuni (fly-extra) ---------- */
+#fxAvviso{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translate(-50%,-8px);z-index:9999;padding:9px 18px;border-radius:999px;background:#e8c266;color:#12301f;font-weight:700;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.45);opacity:0;pointer-events:none;white-space:nowrap}
+#fxAvviso.on{animation:fx-avv 2.2s ease both}
+@keyframes fx-avv{0%{opacity:0;transform:translate(-50%,-8px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}
+.fx-azioni{display:flex;gap:8px;margin:10px 0}
+.fx-azioni .btn{flex:1;margin:0!important}
+.fx-griglia{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 8px}
+.fx-griglia .btn{padding:10px 6px;font-size:13px}
+.fx-griglia .btn:only-child,.fx-griglia .btn:last-child:nth-child(odd){grid-column:1/-1}
+.fx-et{font-size:11.5px;color:#9fd3b5;letter-spacing:1px;text-transform:uppercase;margin:10px 0 6px}
+.fx-fila{display:flex;gap:6px}
+.fx-b{flex:1;font:600 14px inherit;font-family:inherit;padding:9px 6px;border-radius:9px;border:1px solid rgba(232,194,102,.45);background:transparent;color:#fff;cursor:pointer}
+.fx-b.on{background:#e8c266;color:#12301f}
+.fx-b.fx-ok{width:100%;margin-top:8px}
+.fx-nota{font-size:12px;color:#9fd3b5;margin:10px 0 0}
+.fx-filtri{margin-bottom:8px}
+.fx-filtri .fx-b{padding:5px 4px;font-size:12px}
+.fx-conta{font-size:15px;margin-bottom:4px}
+.fx-testa{font-size:13px;color:#ddefe4}
+.fx-storico .oro,.fx-storico b.oro{color:var(--oro,#e8c266)}
+.fx-storico{margin-bottom:10px}
+.fx-riga{display:flex;gap:8px;margin-bottom:6px;align-items:stretch}
+.fx-riga .btn{margin:0!important}
+.fx-riga .btn:first-child{flex:1}
+.fx-riga .btn:last-child{flex:0 0 52px;width:52px}
+.fx-riga small{font-weight:400;opacity:.7;margin-left:4px}
+.fx-privata{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#9fd3b5;margin:9px 0 0;text-align:left;cursor:pointer}
+.fx-privata input{width:18px!important;height:18px;flex:0 0 18px;margin:0;padding:0;accent-color:#e8c266}
+.fx-carte{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.fx-carte .carta{width:58px!important;height:98px!important}
+.fx-input{width:100%;box-sizing:border-box;font-size:16px;border-radius:9px;border:1px solid rgba(232,194,102,.5);background:rgba(0,0,0,.3);color:#fff;padding:10px 12px;margin-bottom:6px}
+.fx-giochi{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.fx-giochi a{color:#e8c266;text-decoration:none;font-size:13px;padding:7px 11px;border-radius:9px;background:rgba(255,255,255,.08)}
+#fxVelo{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:999;padding:14px}
+#fxVelo.on{display:flex}
+#fxCassa{width:100%;max-width:420px;max-height:100%;overflow:auto;background:#14452f;color:#fff;border:1px solid rgba(232,194,102,.35);border-radius:16px;padding:16px 18px;box-sizing:border-box}
+#fxCassa h2{margin:0 0 6px;font-size:19px;color:#e8c266}
+.fx-riprendi{width:100%;max-width:720px;margin:0 auto 12px;box-sizing:border-box;text-align:left}
+.fx-riprendi h3{margin:0 0 6px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#9fd3b5}
+.fx-riprendi a{display:flex;gap:10px;align-items:center;padding:8px 12px;margin-bottom:6px;border-radius:12px;background:rgba(232,194,102,.14);border:1px solid rgba(232,194,102,.4);color:#fff;text-decoration:none;font-size:14px}
+.fx-riprendi .i{font-size:20px}
+.fx-riprendi small{display:block;opacity:.7;font-size:11.5px}
+.fx-riprendi summary{font-size:13px;color:#9fd3b5;cursor:pointer;margin-bottom:6px}
+.fx-barra{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto 0}
+.fx-barra button{font:500 12.5px inherit;font-family:inherit;color:#9fd3b5;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:8px 12px;cursor:pointer}
+html.fu.fu-home body{height:auto;min-height:var(--app-h);overflow-y:auto;justify-content:safe center}
+html.fx-testo-g .msg{font-size:15.5px!important}
+html.fx-testo-g #modalBody,html.fx-testo-g #modalBox{font-size:1.1em}
+html.fx-testo-g.fu #modalBody li,html.fx-testo-g.fu #modalBody p,html.fx-testo-g.fu #modalBody td{font-size:1.08em}
+html.fu.fu-yacht .scorecard tr:first-child,html.fu.fu-yacht .scorecard tr:first-child th,html.fu.fu-yacht .scorecard tr.sezione,html.fu.fu-yacht .scorecard tr.sezione td{height:calc(var(--r)*.68px)}
+html.fu.fu-yacht .scorecard #tabTot tr:first-child,html.fu.fu-yacht .scorecard #tabTot tr:first-child td{height:calc(var(--r)*1.5px)}
+html.fu.fu-yacht .scorecard th{padding-bottom:3px;vertical-align:bottom}
+html.fu.fu-yacht.fu-grande body>.msg{font-size:14px}

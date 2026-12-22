@@ -79,28 +79,27 @@ function misuraCarte(){
 function misuraYacht(){
   const body = document.body, sc = body && body.querySelector('.scorecard');
   const dz = body && body.querySelector('.zona-dadi'); if(!sc||!dz) return;
-  set('--z-tacc', '1'); set('--z-dadi', '1'); root.style.removeProperty('--w-tacc');
+  set('--z-dadi', '1'); set('--r', '20'); sc.style.height = '';
   const cs = getComputedStyle(body);
   const H = innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
   const W = innerWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-  const zd = lim(Math.min(H/650, W/420), 0.85, 1.7);
-  set('--z-dadi', String(+zd.toFixed(3)));
+  set('--z-dadi', String(+lim(Math.min(H/650, W/420), 0.85, 1.35).toFixed(3)));
   const alt = e => e ? e.getBoundingClientRect().height : 0;
-  const resto = alt(body.querySelector(':scope>header')) + alt(dz) + alt(body.querySelector(':scope>.msg')) + alt(body.querySelector(':scope>.footer')) + 24;
-  const spazio = H - resto;
-  // il taccuino si impagina alla larghezza scelta (misurato a scala 1) e poi si scala in blocco
-  const misura = larg => { set('--z-tacc','1'); set('--w-tacc', larg); return sc.offsetHeight + 16; };
-  const wMax = Math.min(720, W-4);
-  let z = 0, larg = wMax;
-  for(const l of [wMax, wMax*0.9, wMax*0.8, wMax*0.7, wMax*0.6]){
-    if(l < 340) continue;
-    const zz = Math.min(spazio/misura(l), (W-4)/l, 1.6);
-    if(zz > z + 0.01){ z = zz; larg = l; }
-  }
-  if(!z){ z = Math.min(1, spazio/misura(wMax)); larg = wMax; }
-  z = lim(z, 0.55, 1.6);
-  set('--w-tacc', Math.floor(larg)); set('--z-tacc', String(+z.toFixed(3)));
-  for(let i=0; i<12 && body.scrollHeight > H+1 && z>0.5; i++){ z -= 0.03; set('--z-tacc', String(+z.toFixed(3))); }
+  const resto = alt(body.querySelector(':scope>header')) + alt(dz) + alt(body.querySelector(':scope>.msg')) + alt(body.querySelector(':scope>.footer')) + 22;
+  // il taccuino prende tutto lo spazio che resta; righe e caratteri seguono
+  const spazio = Math.max(230, H - resto);
+  const largo = Math.min(940, W - 2);
+  const colonna = (largo - 46) / 2;
+  const righe = Math.max(body.querySelectorAll('#tabSup tr').length, body.querySelectorAll('#tabGiu tr').length, 9) + 1.05;
+  let r = lim((spazio - 30) / righe, 18, 74);
+  const misure = () => {
+    set('--r', r.toFixed(2));
+    set('--fn', lim(Math.min(r*0.58, colonna*0.56/5.8), 11, 32).toFixed(2));
+    set('--fv', lim(Math.min(r*0.86, colonna*0.22*0.82), 15, 52).toFixed(2));
+  };
+  root.style.setProperty('--w-tacc', Math.floor(largo)+'px');
+  misure(); sc.style.height = Math.floor(spazio) + 'px';
+  for(let i=0; i<30 && r>17 && sc.scrollHeight > sc.clientHeight+1; i++){ r -= 0.8; misure(); }
 }
 
 /* ---------- finestre ---------- */
