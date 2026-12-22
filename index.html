@@ -48,7 +48,9 @@ body::before{content:'';position:fixed;top:-90px;left:-40px;right:-40px;bottom:-
 @container (max-height:78px){ .dentro{flex-direction:row;gap:8px} }
 .badge{position:absolute;top:6px;left:6px;background:var(--oro);color:#2b2110;font-size:11px;font-weight:800;border-radius:7px;padding:2px 6px}
 /* Duo chiuso: in alto a destra ci sono fotocamera, ora e segnale: la griglia parte sotto */
-html.fu-cover-p .testa{min-height:148px;padding-right:76px;gap:12px}
+html.fu-cover-p body{padding-left:8px;padding-right:8px}
+html.fu-cover-p .testa{min-height:148px;gap:12px}
+html.fu-cover-p .comandi{max-width:298px}
 html.fu-cover-p .sotto{letter-spacing:2px}
 /* orizzontale: quattro colonne */
 @media (orientation:landscape){
