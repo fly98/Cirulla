@@ -327,16 +327,9 @@ tr.evid td{color:var(--oro);font-weight:700;background:rgba(232,194,102,.10)}
 .card-modal .tot.big[style]{font-size:18px!important;margin:4px 0!important}
 .card-modal .btn-big{font-size:15px;padding:9px 14px;margin-top:2px;position:sticky;bottom:0;flex:0 0 auto}
 
-/* ===== Schermo esterno iPhone Duo (~466px): la pillola di sistema (ora, wifi)
-   occupa un'isola in alto a destra. Pulsanti e info del blocco in alto restano a sinistra di essa. ===== */
-@media (min-width: 441px) and (max-width: 520px){
-  :root{--isola-dx:84px}
-  body{padding-top:8px}   /* la pillola e' a destra: in alto a sinistra lo spazio e' libero */
-  header{padding-right:var(--isola-dx)}
-  .scope-badge-cpu{right:var(--isola-dx)}
-}
-
 </style>
+<link rel="stylesheet" href="fly-ui.css?v=1">
+<script src="fly-ui.js?v=1"></script>
 </head>
 <body>
 <script>
@@ -829,6 +822,8 @@ function misuraSmall(){
   const campione = document.querySelector('#tavolo .carta');
   if(campione){ const r = rectOf(campione); return {w:r.width, h:r.height}; }
   const compact = window.matchMedia('(max-width: 540px)').matches;
+  const h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--c-tav'));
+  if(h) return {w:h*0.59, h};
   return compact ? {w:92, h:156} : {w:140, h:236};
 }
 
@@ -1273,6 +1268,7 @@ const LASTPOS = {};
 
 function render(){
   const d = ST.d;
+  if(window.FlyUI) FlyUI.tavolo(d.tavolo.length);
   document.getElementById('pMazzo').textContent = d.mazzo.length;
   document.getElementById('contaMazzo').textContent = d.mazzo.length;
   document.getElementById('mazzetto').classList.toggle('vuoto', d.mazzo.length===0);

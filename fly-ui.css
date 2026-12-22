@@ -1,0 +1,147 @@
+/* FlyGames — impaginazione adattiva comune a tutti i giochi.
+   Le misure le calcola fly-ui.js sullo schermo reale e le passa come variabili. */
+html.fu{--isl:0px;--app-h:100dvh;--c-mano:190px;--c-tav:150px;--c-cpu:80px;--c-slot:180px}
+html.fu-cover-p{--isl:84px}
+
+/* ---------- struttura a schermo pieno (cirulla, scopa, briscola, tressette, yacht) ---------- */
+html.fu.fu-gioco body{
+  height:var(--app-h);min-height:0;overflow:hidden;
+  padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left));
+}
+html.fu.fu-gioco body>header,
+html.fu.fu-gioco body>.zona,
+html.fu.fu-gioco body>.msg,
+html.fu.fu-gioco body>.scelte,
+html.fu.fu-gioco body>.footer{width:100%;max-width:1040px;margin-left:auto;margin-right:auto;flex:0 0 auto}
+
+/* testata: stessa forma ovunque */
+html.fu.fu-gioco body>header{padding:6px 2px;gap:6px}
+html.fu.fu-gioco header h1{font-size:15px;letter-spacing:1px;line-height:1.15;min-width:0}
+html.fu.fu-gioco header h1 small{font-size:8px;letter-spacing:.5px;white-space:nowrap}
+html.fu.fu-gioco .punti{gap:5px;font-size:9.5px}
+html.fu.fu-gioco .chip{padding:3px 8px;border-radius:9px;white-space:nowrap}
+html.fu.fu-gioco .chip b{font-size:14px}
+html.fu.fu-gioco header .btn{min-width:36px;height:36px;padding:0 10px;font-size:13px}
+html.fu.fu-stretto header h1 small{display:none}
+html.fu.fu-stretto header h1{font-size:12.5px}
+html.fu.fu-stretto header .chip{padding:3px 5px;font-size:8.5px}
+html.fu.fu-stretto header .chip b{font-size:13px}
+html.fu.fu-stretto header .btn{padding:0 7px;min-width:33px;height:34px;font-size:12px}
+html.fu.fu-stretto header>div:last-child{gap:4px!important}
+html.fu.fu-grande header h1{font-size:19px}
+html.fu.fu-grande header h1 small{font-size:10px}
+html.fu.fu-grande .punti{font-size:11px}
+html.fu.fu-grande .chip{padding:5px 12px}
+html.fu.fu-grande .chip b{font-size:17px}
+html.fu.fu-grande header .btn{height:42px;min-width:44px;font-size:14px}
+/* schermo esterno del Duo: in alto a destra ci sono camera, ora e segnale */
+html.fu.fu-cover-p body>header{padding-right:var(--isl)}
+html.fu.fu-cover-p.fu-gioco body{padding-top:max(6px,env(safe-area-inset-top));padding-left:6px;padding-right:6px}
+html.fu.fu-cover-l.fu-gioco body>header{padding-right:64px}
+
+/* ---------- giochi di carte: avversario in alto, tavolo al centro, mano in basso ---------- */
+html.fu.fu-carte body>.zona{margin-top:2px;margin-bottom:2px;min-height:0}
+html.fu.fu-carte body>.zona:nth-of-type(2){flex:1 1 0;display:flex;flex-direction:column;justify-content:center}
+html.fu.fu-carte body>.zona:nth-of-type(2)>div:not(.etichetta){width:100%}
+html.fu.fu-carte .etichetta{font-size:9.5px;margin:1px 3px 3px;line-height:13px;white-space:nowrap}
+html.fu.fu-carte.fu-cover-p .zona:nth-of-type(1) .etichetta{max-width:calc(100% - var(--isl))}
+
+html.fu.fu-carte .cpu-hand{height:var(--c-cpu);min-height:0;gap:0;flex-wrap:nowrap;align-items:center;justify-content:center}
+html.fu.fu-carte.fu-cover-p .cpu-hand{padding:0 var(--isl)}
+html.fu.fu-carte .cpu-hand .retro{height:var(--c-cpu);width:calc(var(--c-cpu)*.59);flex:0 0 auto;margin:0 0 0 var(--cpu-ml,-18px);border-radius:6px;border-width:1.5px}
+html.fu.fu-carte .cpu-hand .retro:first-child{margin-left:0}
+
+html.fu.fu-carte .msg{height:50px;min-height:0;margin:3px auto;padding:2px 10px;font-size:12px;line-height:1.28;overflow:hidden;display:block;align-content:center}
+html.fu.fu-carte.fu-grande .msg{font-size:14px;height:50px}
+html.fu.fu-carte .scelte{height:0;margin-top:0;margin-bottom:0;justify-content:flex-end;overflow:visible;position:relative;z-index:30}
+html.fu.fu-carte .scelte>*{flex:0 0 auto}
+html.fu.fu-carte .scelte .scelta{background:#124a2e}
+html.fu.fu-carte .scelte-barra{background:#0d3a24;padding:5px;border-radius:11px}
+
+html.fu.fu-carte .mano{height:var(--h-mano);min-height:0;padding:0;gap:8px;align-content:center;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:var(--w-mano)!important;align-self:center}
+html.fu.fu-carte .mano .carta{height:var(--c-mano);width:calc(var(--c-mano)*.59);max-width:none;flex:0 0 auto}
+
+/* tavolo di cirulla e scopa */
+html.fu.fu-carte .tavolo{height:var(--h-tav);min-height:0;max-height:none;width:100%;flex-wrap:wrap;gap:6px;align-content:center;align-items:center;justify-content:center;padding:6px 6px 6px var(--pad-mazzo,56px);overflow:hidden}
+html.fu.fu-carte .tavolo .carta{width:calc(var(--c-tav)*.59);height:var(--c-tav);max-width:none;flex:0 0 auto}
+html.fu.fu-carte .tavolo+.carta{flex:0 0 auto}
+html.fu.fu-carte .zona:nth-of-type(2) .mazzetto:not(.banco .mazzetto){left:8px;width:var(--w-mazzo);height:calc(var(--w-mazzo)*1.69)}
+
+/* banco di briscola e tressette */
+html.fu.fu-carte .banco{height:var(--h-tav);min-height:0;padding:6px;gap:var(--g-banco,16px)}
+html.fu.fu-carte .banco .slot{width:calc(var(--c-slot)*.59);height:var(--c-slot);flex:0 0 auto;margin-top:8px}
+html.fu.fu-carte .banco .mazzetto{width:var(--w-mazzo);height:calc(var(--w-mazzo)*1.69)}
+html.fu.fu-briscola .banco .mazzetto{left:8px}
+html.fu.fu-briscola .briscola-sotto{left:calc(var(--w-mazzo)*.72);top:calc(var(--w-mazzo)*.2)}
+
+html.fu.fu-gioco .footer{padding:3px 4px 6px;font-size:10.5px;min-height:22px}
+html.fu.fu-carte .scope-badge{padding:2px 9px;font-size:14px;border-width:1.5px;border-radius:11px}
+html.fu.fu-carte .scope-badge span{font-size:18px}
+html.fu.fu-carte .scope-badge-cpu{top:auto;bottom:4px;right:2px}
+html.fu.fu-carte .scope-badge-tu{bottom:auto;top:-8px;right:2px}
+
+/* ---------- Yacht: dadi e taccuino scalati per riempire lo schermo ---------- */
+html.fu.fu-yacht body>.zona-dadi{margin:0 auto}
+html.fu.fu-yacht body>.scorecard{margin:8px auto 4px;max-width:var(--w-tacc,720px);width:var(--w-tacc,100%);zoom:var(--z-tacc,1);flex:0 0 auto}
+html.fu.fu-yacht .zona-dadi{zoom:var(--z-dadi,1)}
+html.fu.fu-yacht body>.footer{margin-top:auto}
+html.fu.fu-yacht body>.msg{min-height:30px;margin:4px auto 0;max-width:720px}
+
+/* ---------- finestre: menu, regole, punteggi, lobby ---------- */
+html.fu .overlay{
+  padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+}
+html.fu-cover-p .overlay{padding-right:var(--isl);padding-left:8px}
+html.fu-cover-l .overlay{padding-right:70px}
+html.fu .card-modal{display:block;max-height:100%;width:100%;max-width:520px;padding:14px 16px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.fu .card-modal.fm-largo{max-width:900px}
+html.fu .card-modal h2{font-size:19px;margin:0 0 8px}
+html.fu .card-modal table{font-size:13px;margin-bottom:8px}
+html.fu .card-modal th,html.fu .card-modal td{padding:4px 6px}
+html.fu .card-modal th{font-size:10.5px}
+html.fu .card-modal td.n{font-size:14px}
+html.fu .card-modal .tot.big td{font-size:16px;padding:5px 6px}
+html.fu .card-modal .btn{min-height:40px}
+html.fu .card-modal .btn-big{font-size:15px;padding:9px 14px;margin-top:4px}
+html.fu .card-modal .regole{font-size:13px;line-height:1.5;margin:0 0 6px;padding-left:18px}
+html.fu .card-modal .regole li{margin-bottom:4px;break-inside:avoid}
+/* il pulsante che chiude resta sempre in vista, anche se il contenuto scorre */
+html.fu .card-modal .fm-piede{position:sticky;bottom:-14px;background:#12492f;padding:6px 0 14px;margin-bottom:-14px;z-index:2}
+html.fu .card-modal .fm-piede .btn{width:100%}
+html.fu .card-modal .fm-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+html.fu .card-modal .fm-nav a{display:block!important;background:rgba(255,255,255,.1);border-radius:9px;padding:8px 11px!important;font-size:13px!important;white-space:nowrap}
+/* schermi larghi: due colonne quando in una non ci sta */
+html.fu .card-modal.fm-colonne .fm-corpo{columns:2;column-gap:22px}
+html.fu .card-modal.fm-colonne .fm-corpo>table,
+html.fu .card-modal.fm-colonne .fm-corpo>.sf{break-inside:avoid}
+html.fu .card-modal.fm-colonne .regole{columns:2;column-gap:28px}
+html.fu .card-modal.fm-colonne .fm-corpo:has(.regole){columns:auto}
+
+/* ---------- avvisi a comparsa ---------- */
+html.fu .bussata{max-width:min(80vw,440px)}
+
+/* ---------- menu dei giochi ---------- */
+html.fu.fu-home body{min-height:var(--app-h)}
+html.fu.fu-home.fu-grande .logo{font-size:44px}
+html.fu.fu-home.fu-grande .giochi{grid-template-columns:repeat(3,minmax(0,1fr));max-width:860px;gap:16px}
+html.fu.fu-home.fu-grande .gioco{padding:18px;gap:8px}
+html.fu.fu-home.fu-grande .gioco .icona{font-size:38px}
+html.fu.fu-home.fu-grande .gioco .nome{font-size:19px}
+html.fu.fu-home.fu-grande .gioco .desc{font-size:13px}
+html.fu.fu-home.fu-cover-p body{padding-left:8px;padding-right:8px}
+
+/* ---------- Burraco ---------- */
+html.fu-cover-p.fu-burraco header{padding:10px var(--isl) 8px 8px}
+html.fu-cover-p.fu-burraco #modal,html.fu-cover-p.fu-burraco #overlay{padding-right:var(--isl)}
+html.fu-burraco #modal,html.fu-burraco #overlay{overflow-y:auto;align-items:safe center;justify-content:safe center}
+
+/* ---------- Segnapunti ---------- */
+html.fu-cover-p.fu-segna .top{padding-right:var(--isl)}
+html.fu-cover-p.fu-segna .sheet{padding-right:var(--isl)}
+html.fu.fu-briscola .banco .briscola-sotto .carta{width:100%!important;height:100%!important}
+html.fu.fu-carte.fu-cover-p .scope-badge-cpu{right:var(--isl)}
+html.fu.fu-carte .etichetta,html.fu.fu-yacht .etichetta{width:max-content;max-width:100%}
+html.fu-cover-p.fu-segna .top h1{font-size:19px}
+html.fu-cover-p.fu-segna .top .sub{font-size:9px;letter-spacing:1px}
+html.fu.fu-carte .mano{margin-left:auto;margin-right:auto}
+#modalBody input{min-width:0;max-width:100%}
