@@ -173,8 +173,8 @@ tr.evid td{color:var(--oro);font-weight:700;background:rgba(232,194,102,.10)}
   }
 }
 </style>
-<link rel="stylesheet" href="fly-ui.css?v=3">
-<script src="fly-ui.js?v=3"></script>
+<link rel="stylesheet" href="fly-ui.css?v=5">
+<script src="fly-ui.js?v=5"></script>
 </head>
 <body>
 <script>
@@ -262,7 +262,7 @@ const TERZI = {1:3, 2:1, 3:1, 8:1, 9:1, 10:1, 4:0, 5:0, 6:0, 7:0};
 
 let ST = null;
 let BUSY = false;
-const sleep = ms => new Promise(r=>setTimeout(r, ms));
+const sleep = ms => new Promise(r=>setTimeout(r, ms*(window.FLY_VEL||1)));
 const rectOf = el => el.getBoundingClientRect();
 const semeOf = k => SEMI.find(x=>x.k===k);
 const nomeCarta = c => `${RANK_NOME[c.v]} di ${semeOf(c.s).nome}`;
@@ -471,25 +471,36 @@ async function animaPescata(p, carta){
 
 async function animaPresaBanco(vincitore){
   try{
-    const els = document.querySelectorAll('.slot .carta');
+    const els = Array.from(document.querySelectorAll('.slot .carta'));
+    if(!els.length) return;
     els.forEach(el=>el.classList.add('presa-evid'));
-    await sleep(1300);
-    const zona = document.getElementById(vincitore==='tu' ? 'mano' : 'cpuHand');
-    const zRect = rectOf(zona);
-    const target = (vincitore==='tu')
-      ? { left:zRect.left+zRect.width/2-26, top:zRect.bottom+20, width:52, height:88, opacity:'0' }
-      : { left:zRect.left+zRect.width/2-26, top:zRect.top-100, width:52, height:88, opacity:'0' };
-    const clones = Array.from(els).map((el,i)=>{
-      const r = rectOf(el);
+    await sleep(900);
+    const rects = els.map(rectOf);
+    const cx = rects.reduce((a,r)=>a+r.left+r.width/2,0)/rects.length;
+    const cy = rects.reduce((a,r)=>a+r.top+r.height/2,0)/rects.length;
+    const z = rectOf(document.getElementById(vincitore==='tu' ? 'mano' : 'cpuHand'));
+    const ax = z.left+z.width/2, ay = z.top+z.height/2;
+    const voli = els.map((el,i)=>{
+      const r = rects[i];
       el.style.visibility='hidden';
       const cl = el.cloneNode(true);
       cl.classList.remove('presa-evid');
       styleAsClone(cl, r, 61+i);
+      cl.style.visibility='visible';
       document.body.appendChild(cl);
-      return cl;
+      const mx = cx - (r.left+r.width/2), my = cy - (r.top+r.height/2);
+      const fx = ax - (r.left+r.width/2), fy = ay - (r.top+r.height/2);
+      const g = i ? 7 : -7;
+      const a = cl.animate([
+        {transform:'translate(0,0) rotate(0deg) scale(1)', opacity:1, offset:0},
+        {transform:`translate(${mx+g}px,${my}px) rotate(${g}deg) scale(1.04)`, opacity:1, offset:.3},
+        {transform:`translate(${mx+g}px,${my}px) rotate(${g}deg) scale(1.04)`, opacity:1, offset:.42},
+        {transform:`translate(${fx*.85+g}px,${fy*.85}px) rotate(${g}deg) scale(.7)`, opacity:1, offset:.86},
+        {transform:`translate(${fx}px,${fy}px) rotate(0deg) scale(.45)`, opacity:0, offset:1}
+      ], {duration:1000, easing:'ease-in-out', fill:'forwards'});
+      return Promise.race([a.finished.catch(()=>{}), sleep(1900)]).then(()=>cl.remove());
     });
-    await Promise.all(clones.map((cl,i)=> animateTo(cl, target, 420, i*50)));
-    clones.forEach(c=>c.remove());
+    await Promise.all(voli);
   }catch(e){}
 }
 
@@ -1448,5 +1459,6 @@ if('serviceWorker' in navigator){
   window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
 }
 </script>
+<script src="fly-extra.js?v=2"></script>
 </body>
 </html>

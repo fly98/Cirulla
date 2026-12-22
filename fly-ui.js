@@ -179,3 +179,18 @@ addEventListener('resize', presto);
 addEventListener('orientationchange', ()=>{ presto(); setTimeout(tutto,80); setTimeout(tutto,320); });
 if(window.visualViewport) visualViewport.addEventListener('resize', presto);
 })();
+
+/* un messaggio lungo si rimpicciolisce quanto basta, senza spostare il tavolo */
+addEventListener('DOMContentLoaded', ()=>{
+  const m = document.querySelector('body>.msg');
+  if(!m || !document.documentElement.classList.contains('fu-carte')) return;
+  const stringi = () => {
+    oss.disconnect();
+    m.style.removeProperty('font-size');
+    for(let f=parseFloat(getComputedStyle(m).fontSize)-0.5; f>=9 && m.scrollHeight>m.clientHeight+1; f-=0.5) m.style.setProperty('font-size', f+'px', 'important');
+    oss.observe(m, {childList:true, subtree:true, characterData:true});
+  };
+  const oss = new MutationObserver(stringi);
+  stringi();
+  addEventListener('resize', stringi);
+});

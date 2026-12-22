@@ -63,8 +63,8 @@ body::before{
 }
 .footer{margin-top:16px;font-size:9px;letter-spacing:2px;color:#7fb99a;text-transform:uppercase}
 </style>
-<link rel="stylesheet" href="fly-ui.css?v=3">
-<script src="fly-ui.js?v=3"></script>
+<link rel="stylesheet" href="fly-ui.css?v=5">
+<script src="fly-ui.js?v=5"></script>
 </head>
 <body>
 <script>
@@ -124,6 +124,13 @@ body::before{
       <div class="desc">Spizzichino a due: pesca dal tallone, obbligo di seme, buongiochi. Si gioca a 31.</div>
     </div>
   </a>
+  <a class="gioco" href="burraco.html" id="gBurraco">
+    <div class="icona">♦️</div>
+    <div>
+      <div class="nome">BURRACO</div>
+      <div class="desc">Il burraco in due: contro il computer, sullo stesso schermo o online.</div>
+    </div>
+  </a>
   <a class="gioco" href="segnapunti.html" id="gSegnapunti">
     <div class="icona">📋</div>
     <div>
@@ -178,5 +185,6 @@ if('serviceWorker' in navigator){
   window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
 }
 </script>
+<script src="fly-extra.js?v=2"></script>
 </body>
 </html>

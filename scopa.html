@@ -210,8 +210,8 @@ tr.evid td{color:var(--oro);font-weight:700;background:rgba(232,194,102,.10)}
   }
 }
 </style>
-<link rel="stylesheet" href="fly-ui.css?v=3">
-<script src="fly-ui.js?v=3"></script>
+<link rel="stylesheet" href="fly-ui.css?v=5">
+<script src="fly-ui.js?v=5"></script>
 </head>
 <body>
 <script>
@@ -432,7 +432,7 @@ function mostraBussata(titolo, dettaglio){
 
 /* ============ ANIMAZIONI ============ */
 let BUSY = false;
-const sleep = ms => new Promise(r=>setTimeout(r, ms));
+const sleep = ms => new Promise(r=>setTimeout(r, ms*(window.FLY_VEL||1)));
 const rectOf = el => el.getBoundingClientRect();
 
 function styleAsClone(el, rect, z){
@@ -536,6 +536,7 @@ async function animaGiocataEPresa(p, carta, presa){
         el.style.visibility='hidden';
         const cl = el.cloneNode(true);
         cl.classList.remove('presa-evid');
+        cl.style.visibility='visible';
         styleAsClone(cl, rect, 61+i);
         document.body.appendChild(cl);
         return cl;
@@ -1678,5 +1679,6 @@ if('serviceWorker' in navigator){
   window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
 }
 </script>
+<script src="fly-extra.js?v=2"></script>
 </body>
 </html>
