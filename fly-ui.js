@@ -94,12 +94,29 @@ function misuraYacht(){
   let r = lim((spazio - 30) / righe, 18, 74);
   const misure = () => {
     set('--r', r.toFixed(2));
-    set('--fn', lim(Math.min(r*0.58, colonna*0.56/5.8), 11, 32).toFixed(2));
+    set('--fn', lim(Math.min(r*0.54, colonna*0.56/6.2), 11, 30).toFixed(2));
     set('--fv', lim(Math.min(r*0.86, colonna*0.22*0.82), 15, 52).toFixed(2));
   };
   root.style.setProperty('--w-tacc', Math.floor(largo)+'px');
   misure(); sc.style.height = Math.floor(spazio) + 'px';
   for(let i=0; i<30 && r>17 && sc.scrollHeight > sc.clientHeight+1; i++){ r -= 0.8; misure(); }
+  unaRiga(sc);
+}
+// nomi dei punteggi sempre su una riga: il carattere cala (uguale per tutti) finché ci stanno
+function unaRiga(sc){
+  const nomi = bonus => [...sc.querySelectorAll('#tabSup tr, #tabGiu tr')]
+    .filter(tr => !tr.classList.contains('sezione') && tr.classList.contains('bonus')===bonus)
+    .map(tr => tr.querySelector('td:first-child')).filter(Boolean);
+  const largo = td => { const g = document.createRange(); g.selectNodeContents(td); return g.getBoundingClientRect().width; };
+  const sta = td => largo(td) <= td.closest('table').getBoundingClientRect().width*0.57 - 6;
+  let fn = parseFloat(root.style.getPropertyValue('--fn'));
+  if(!fn) return;
+  for(; fn>10 && !nomi(false).every(sta); fn -= 0.5) root.style.setProperty('--fn', (fn-0.5).toFixed(2));
+  // la riga del bonus è la più lunga: si adatta per conto suo, senza rimpicciolire le altre
+  nomi(true).forEach(td => {
+    td.style.fontSize = '';
+    for(let f=parseFloat(getComputedStyle(td).fontSize); f>8 && !sta(td); ){ f -= 0.5; td.style.fontSize = f+'px'; }
+  });
 }
 
 /* ---------- finestre ---------- */
@@ -194,3 +211,5 @@ addEventListener('DOMContentLoaded', ()=>{
   stringi();
   addEventListener('resize', stringi);
 });
+
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>window.FlyUI.adatta());

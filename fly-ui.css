@@ -93,9 +93,9 @@ html.fu.fu-yacht .scorecard tr{height:calc(var(--r)*1px)}
 html.fu.fu-yacht .scorecard th,html.fu.fu-yacht .scorecard td{padding:0 3px;line-height:1;vertical-align:middle;box-sizing:border-box;height:calc(var(--r)*1px)}
 html.fu.fu-yacht .scorecard th{font-size:calc(var(--fn)*.62px);letter-spacing:.6px}
 html.fu.fu-yacht .scorecard td{font-size:calc(var(--fv)*1px);white-space:nowrap}
-html.fu.fu-yacht .scorecard td:first-child{font-size:calc(var(--fn)*1px);white-space:normal;line-height:1.05}
+html.fu.fu-yacht .scorecard td:first-child{font-size:calc(var(--fn)*1px);white-space:nowrap;line-height:1.05}
 html.fu.fu-yacht .scorecard tr.sezione td{font-size:calc(var(--fn)*.6px);letter-spacing:.8px;padding-top:0;vertical-align:bottom;padding-bottom:3px;white-space:nowrap}
-html.fu.fu-yacht .scorecard tr.bonus td{font-size:calc(var(--fn)*.78px);white-space:normal}
+html.fu.fu-yacht .scorecard tr.bonus td{font-size:calc(var(--fn)*.78px);white-space:nowrap}
 html.fu.fu-yacht .scorecard #tabTot{margin-top:2px}
 html.fu.fu-yacht .scorecard #tabTot tr,html.fu.fu-yacht .scorecard #tabTot td{height:calc(var(--r)*1.5px)}
 html.fu.fu-yacht .scorecard tr.tot td{font-size:calc(var(--fv)*1.2px);padding:0 3px}
