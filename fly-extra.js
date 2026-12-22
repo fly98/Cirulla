@@ -485,24 +485,78 @@ function partiteAperte(){
   const l = [];
   ['cirulla','scopa','briscola','tressette','yacht'].forEach(g => {
     const s = leggi(g+'_save_v1', null);
-    if(s && !s.fine) l.push({g, t:'Contro la CPU', sotto: s.tot ? `${s.tot.tu}–${s.tot.cpu}` : '', url:`${g}.html?cpu=1`});
-    elenco(g).forEach(x => l.push({g, t:'Online' + (x.avv?' con '+x.avv:''), sotto:`${x.code} · ${quando(x.quando)}`, url:`${g}.html?stanza=${encodeURIComponent(x.code)}&ruolo=${x.role==='host'?'host':'guest'}`, quando:x.quando}));
+    if(s && !s.fine) l.push({g, t:'Contro la CPU', sotto: s.tot ? `${s.tot.tu}–${s.tot.cpu}` : '', url:`${g}.html?cpu=1`,
+      chiavi:[g+'_save_v1'], togli:()=>localStorage.removeItem(g+'_save_v1')});
+    elenco(g).forEach(x => l.push({g, t:'Online' + (x.avv?' con '+x.avv:''), sotto:`${x.code} · ${quando(x.quando)}`, url:`${g}.html?stanza=${encodeURIComponent(x.code)}&ruolo=${x.role==='host'?'host':'guest'}`, quando:x.quando,
+      chiavi:[g+'_mp_elenco', g+'_mp_session'], togli:()=>scordaStanza(g, x.code)}));
   });
   leggi('burraco_partite_v1', []).filter(p=>p && !p.finita && Date.now()-p.ultima < 2*SETTE_GIORNI).forEach(p => l.push({g:'burraco',
     t: p.ruolo==='cpu' ? 'Contro il computer' : p.ruolo==='locale' ? 'Qui in due' : 'Online' + (p.avversario?' con '+p.avversario:''),
-    sotto:`${p.punti?p.punti[0]+'–'+p.punti[1]:''} · ${quando(p.ultima)}`, url:`burraco.html?partita=${encodeURIComponent(p.chiave)}`, quando:p.ultima}));
+    sotto:`${p.punti?p.punti[0]+'–'+p.punti[1]:''} · ${quando(p.ultima)}`, url:`burraco.html?partita=${encodeURIComponent(p.chiave)}`, quando:p.ultima,
+    chiavi:['burraco_partite_v1', 'burraco_stato:'+p.chiave], togli:()=>{ scrivi('burraco_partite_v1', leggi('burraco_partite_v1', []).filter(x=>x && x.chiave!==p.chiave)); localStorage.removeItem('burraco_stato:'+p.chiave); }}));
   return l.sort((a,b)=>(b.quando||0)-(a.quando||0));
+}
+/* finestra "Riprendi": si scorre una riga verso sinistra per eliminarla */
+function finestraRiprendi(annulla){
+  const aperte = partiteAperte();
+  const riga = (p,i) => `<div class="fx-sw" data-i="${i}"><button type="button" class="fx-del">Elimina</button><a href="${testo(p.url)}" draggable="false"><span class="i">${ICONE[p.g]}</span><span><b>${NOMI[p.g]}</b> · ${testo(p.t)}<small>${testo(p.sotto)}</small></span></a></div>`;
+  finestra('<h2>Riprendi</h2><div class="fx-riprendi">' + (aperte.map(riga).join('') || '<p class="fx-nota">Nessuna partita in corso.</p>') + '</div>' +
+    (annulla ? '<div class="fx-annulla"><span>Partita eliminata</span><button type="button">Annulla</button></div>' : (aperte.length ? '<p class="fx-nota fx-aiuto">Scorri una riga verso sinistra per eliminarla.</p>' : '')) +
+    '<button type="button" class="btn btn-big fx-b fx-ok">Chiudi</button>');
+  const cassa = el('fxCassa');
+  cassa.querySelector('.fx-ok').onclick = chiudiFinestra;
+  if(annulla) cassa.querySelector('.fx-annulla button').onclick = e => { e.stopPropagation(); annulla(); aggiornaHome(); finestraRiprendi(); };
+  cassa.querySelectorAll('.fx-sw').forEach(sw => scorribile(sw, () => {
+    const p = aperte[sw.dataset.i];
+    const prima = p.chiavi.map(k => [k, localStorage.getItem(k)]);
+    p.togli(); aggiornaHome();
+    finestraRiprendi(() => prima.forEach(([k,v]) => v===null ? localStorage.removeItem(k) : localStorage.setItem(k,v)));
+  }));
+}
+function scorribile(sw, elimina){
+  const a = sw.querySelector('a'), APERTA = -92;
+  let x0, y0, base = 0, dx = 0, verso = null, trascinata = false;
+  const metti = (x, anima) => { a.style.transition = anima ? 'transform .2s' : 'none'; a.style.transform = `translateX(${x}px)`; sw.classList.toggle('scorre', x<0); };
+  a.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; verso = null; trascinata = false; dx = base; });
+  a.addEventListener('pointermove', e => {
+    if(x0===undefined) return;
+    const mx = e.clientX-x0, my = e.clientY-y0;
+    if(!verso){
+      if(Math.abs(mx)<8 && Math.abs(my)<8) return;
+      verso = Math.abs(mx)>Math.abs(my) ? 'x' : 'y';
+      if(verso==='x'){ try{ a.setPointerCapture(e.pointerId); }catch(err){} }
+    }
+    if(verso!=='x') return;
+    trascinata = true; dx = Math.min(0, base+mx); metti(dx);
+  });
+  const fine = annullato => {
+    if(x0===undefined) return; x0 = undefined;
+    if(verso!=='x') return;
+    if(!annullato && dx < -a.offsetWidth*0.45){ metti(-a.offsetWidth, true); setTimeout(elimina, 180); return; }
+    base = dx < -45 ? APERTA : 0; metti(base, true);
+  };
+  a.addEventListener('pointerup', () => fine(false));
+  a.addEventListener('pointercancel', () => fine(true));
+  // dopo uno scorrimento il tocco non deve aprire la partita
+  a.addEventListener('click', e => {
+    if(trascinata || base){ e.preventDefault(); if(!trascinata){ base = 0; metti(0, true); } trascinata = false; }
+  });
+  sw.querySelector('.fx-del').onclick = e => { e.stopPropagation(); elimina(); };
+}
+function aggiornaHome(){
+  ['gCirulla','gScopa','gTressette','gBriscola','gYacht'].forEach(id => {
+    const b = document.querySelector('#'+id+' .badge'); if(b) b.remove();
+  });
+  if(typeof badge==='function') ['cirulla','scopa','tressette','briscola','yacht'].forEach(g => badge(g+'_save_v1', 'g'+g[0].toUpperCase()+g.slice(1)));
+  const r = document.querySelector('.comandi .riprendi'), n = partiteAperte().length;
+  if(r){ r.textContent = `▶︎ Riprendi (${n})`; r.hidden = !n; }
 }
 function iniziale(){
   const barra = el('comandi');
   if(!barra) return;
   const aperte = partiteAperte();
   const bottone = (t, fn, cls) => { const b = document.createElement('button'); b.type='button'; b.textContent=t; if(cls) b.className=cls; b.onclick=fn; barra.appendChild(b); };
-  if(aperte.length) bottone(`▶︎ Riprendi (${aperte.length})`, ()=>{
-    const riga = p => `<a href="${testo(p.url)}"><span class="i">${ICONE[p.g]}</span><span><b>${NOMI[p.g]}</b> · ${testo(p.t)}<small>${testo(p.sotto)}</small></span></a>`;
-    finestra('<h2>Riprendi</h2><div class="fx-riprendi">' + aperte.map(riga).join('') + '</div><button type="button" class="btn btn-big fx-b fx-ok">Chiudi</button>');
-    el('fxCassa').querySelector('.fx-ok').onclick = chiudiFinestra;
-  }, 'riprendi');
+  if(aperte.length) bottone(`▶︎ Riprendi (${aperte.length})`, ()=>finestraRiprendi(), 'riprendi');
   bottone('⚙️ Impostazioni', impostazioni);
 }
 
