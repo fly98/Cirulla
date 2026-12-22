@@ -372,7 +372,7 @@ tr.evid td{color:var(--oro);font-weight:700;background:rgba(232,194,102,.10)}
 }
 
 </style>
-<link rel="stylesheet" href="fly-ui.css?v=9">
+<link rel="stylesheet" href="fly-ui.css?v=10">
 <script src="fly-ui.js?v=8"></script>
 </head>
 <body>
@@ -1140,7 +1140,7 @@ function renderTabella(){
   for(const c of CATEGORIE.filter(c=>c.sezione==='sup')){
     sup += `<tr><td>${c.nome}</td>${cella('tu',c.key)}${cella('cpu',c.key)}</tr>`;
   }
-  sup += `<tr class="bonus"><td>Bonus +35</td><td>${tuTot.sup}/63${tuTot.bonus?' ✓+35':''}</td><td>${cpuTot.sup}/63${cpuTot.bonus?' ✓+35':''}</td></tr>`;
+  sup += `<tr class="bonus"><td>Bonus +35</td><td class="${tuTot.bonus?'preso':''}">${tuTot.sup}/63</td><td class="${cpuTot.bonus?'preso':''}">${cpuTot.sup}/63</td></tr>`;
 
   // colonna 2: sezione inferiore
   let giu = intestazione;

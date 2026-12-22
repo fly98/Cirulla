@@ -221,3 +221,6 @@ html.fu.fu-yacht.fu-grande body>.msg{font-size:14px}
 .fx-annulla{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#cfe8d8;margin:4px 0}
 .fx-annulla button{font:700 13px inherit;font-family:inherit;color:#e8c266;background:none;border:1px solid rgba(232,194,102,.5);border-radius:9px;padding:7px 14px;cursor:pointer}
 .comandi button[hidden]{display:none}
+
+/* bonus raggiunto: punteggio in rosso, senza scritte in più */
+.scorecard tr.bonus td.preso{color:#c4201a!important;font-weight:700}
