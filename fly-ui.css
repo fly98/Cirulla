@@ -109,7 +109,8 @@ html.fu.fu-yacht body>.msg{min-height:30px;margin:4px auto 0;max-width:720px}
 html.fu .overlay{
   padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
 }
-html.fu-cover-p .overlay{padding-right:var(--isl);padding-left:8px}
+/* Duo chiuso: finestre centrate a tutta larghezza, ma sotto ora e segnale (in alto a destra) */
+html.fu-cover-p .overlay,html.fu-cover-p #fxVelo{padding:156px 8px max(10px,env(safe-area-inset-bottom)) 8px}
 html.fu-cover-l .overlay{padding-right:70px}
 html.fu .card-modal{display:block;max-height:100%;width:100%;max-width:520px;padding:14px 16px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 html.fu .card-modal.fm-largo{max-width:900px}
@@ -142,12 +143,12 @@ html.fu .bussata{max-width:min(80vw,440px)}
 
 /* ---------- Burraco ---------- */
 html.fu-cover-p.fu-burraco header{padding:10px var(--isl) 8px 8px}
-html.fu-cover-p.fu-burraco #modal,html.fu-cover-p.fu-burraco #overlay{padding-right:var(--isl)}
+html.fu-cover-p.fu-burraco #modal,html.fu-cover-p.fu-burraco #overlay{padding:156px 8px max(10px,env(safe-area-inset-bottom)) 8px}
 html.fu-burraco #modal,html.fu-burraco #overlay{overflow-y:auto;align-items:safe center;justify-content:safe center}
 
 /* ---------- Segnapunti ---------- */
 html.fu-cover-p.fu-segna .top{padding-right:var(--isl)}
-html.fu-cover-p.fu-segna .sheet{padding-right:var(--isl)}
+html.fu-cover-p.fu-segna .sheet{max-height:calc(100dvh - 156px)}
 html.fu.fu-briscola .banco .briscola-sotto .carta{width:100%!important;height:100%!important}
 html.fu.fu-carte.fu-cover-p .scope-badge-cpu{right:var(--isl)}
 html.fu.fu-carte .etichetta,html.fu.fu-yacht .etichetta{width:max-content;max-width:100%}
